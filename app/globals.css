@@ -1,0 +1,57 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canvas: #F8FAFC;
+  --surface: #FFFFFF;
+  --border: #E2E8F0;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --action: #0F172A;
+  --status-verified: #DCFCE7;
+  --status-warning: #FEF3C7;
+  --status-critical: #FEE2E2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  background-color: var(--canvas);
+  color: var(--text-primary);
+  font-family: "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Tabular numbers on all mono text */
+.font-mono {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Status pills */
+.pill-verified {
+  @apply bg-[#DCFCE7] text-[#166534] text-xs font-semibold px-2.5 py-0.5 rounded-full;
+}
+.pill-warning {
+  @apply bg-[#FEF3C7] text-[#92400E] text-xs font-semibold px-2.5 py-0.5 rounded-full;
+}
+.pill-critical {
+  @apply bg-[#FEE2E2] text-[#991B1B] text-xs font-semibold px-2.5 py-0.5 rounded-full;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--canvas);
+}
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 3px;
+}

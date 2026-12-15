@@ -16,7 +16,7 @@ function AuditPageContent() {
   const [guestLimitReached, setGuestLimitReached] = useState(false);
 
   useEffect(() => {
-    getBrowserClient().auth.getUser().then(({ data }) => {
+    getBrowserClient().auth.getUser().then(({ data }: { data: { user: { id: string } | null } }) => {
       setIsSignedIn(!!data.user);
     });
   }, []);

@@ -31,7 +31,7 @@ export default function AuditWorkspacePage() {
 
   useEffect(() => {
     // Check auth state
-    getBrowserClient().auth.getUser().then(({ data }) => {
+    getBrowserClient().auth.getUser().then(({ data }: { data: { user: { id: string; email?: string } | null } }) => {
       setIsSignedIn(!!data.user);
     });
   }, []);

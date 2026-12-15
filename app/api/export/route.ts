@@ -52,7 +52,7 @@ export async function GET(req: NextRequest) {
   // Default: xlsx
   const buffer = generateAuditWorkbook(audit);
   const filename = `clearline-audit-${audit.invoice_number ?? id}.xlsx`;
-  return new NextResponse(buffer, {
+  return new NextResponse(buffer as unknown as BodyInit, {
     headers: {
       "Content-Type":
         "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",

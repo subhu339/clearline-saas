@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase";
 import { runAudit } from "@/lib/aiAuditPrompt";
-import nodemailer from "nodemailer";
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const nodemailer = require("nodemailer") as typeof import("nodemailer");
 
 // Accepts webhooks from Resend Inbound or Postmark
 // Both can send multipart/form-data with attachments as base64
@@ -48,7 +49,7 @@ export async function POST(req: NextRequest) {
     const attachments = (body.attachments ?? body.Attachments ?? []).map(
       (a) => ({
         filename: "filename" in a ? a.filename : (a as { Name: string }).Name,
-        content: a.content ?? (a as { Content: string }).Content,
+        content: "content" in a ? a.content : (a as { Content: string }).Content,
         contentType:
           "content_type" in a
             ? a.content_type

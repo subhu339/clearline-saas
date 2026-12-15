@@ -19,7 +19,7 @@ export default function Navbar({ auditCount, maxAudits = 3, isPro = false }: Nav
   const [userEmail, setUserEmail] = useState("");
 
   useEffect(() => {
-    getBrowserClient().auth.getUser().then(({ data }) => {
+    getBrowserClient().auth.getUser().then(({ data }: { data: { user: { email?: string } | null } }) => {
       setIsSignedIn(!!data.user);
       setUserEmail(data.user?.email ?? "");
     });

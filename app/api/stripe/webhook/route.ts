@@ -88,8 +88,3 @@ export async function POST(req: NextRequest) {
 
   return NextResponse.json({ received: true });
 }
-
-// Disable Next.js body parsing — Stripe requires the raw body
-export const config = {
-  api: { bodyParser: false },
-};

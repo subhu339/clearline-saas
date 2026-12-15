@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase";
 import { runAudit } from "@/lib/aiAuditPrompt";
-// eslint-disable-next-line @typescript-eslint/no-require-imports
-const nodemailer = require("nodemailer") as typeof import("nodemailer");
+import nodemailer from "nodemailer";
 
 // Accepts webhooks from Resend Inbound or Postmark
 // Both can send multipart/form-data with attachments as base64
